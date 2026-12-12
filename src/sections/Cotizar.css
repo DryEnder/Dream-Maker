@@ -1,0 +1,196 @@
+.cotizar-main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    align-items: start;
+}
+
+/* Pasos 1, 2, 3: círculo a la izquierda + franja a la derecha */
+.cotizar-pasos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.cotizar-paso-fila {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.cotizar-paso-circulo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-surface-alt);
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cotizar-paso-franja {
+    flex: 1;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow-card);
+}
+
+.cotizar-paso-franja h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.cotizar-paso-franja p {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+}
+
+/* Vectores y Medidas: 2 columnas en celular y en PC */
+.cotizar-requisitos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+}
+
+.cotizar-req-card {
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.cotizar-req-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.cotizar-req-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+}
+
+.cotizar-req-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-secondary);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.25rem;
+}
+
+.cotizar-req-card h3 {
+    font-size: 0.98rem;
+    line-height: 1.2;
+}
+
+.cotizar-req-card p {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+}
+
+.cotizar-tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: auto;
+}
+
+.cotizar-tips-list li {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-sm);
+}
+
+/* Tiempos y Anticipos */
+.cotizar-tiempos-box {
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.cotizar-tiempos-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.85rem;
+    color: var(--color-primary);
+}
+
+.cotizar-condiciones-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.cotizar-condiciones-list li {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.7rem 1rem;
+    line-height: 1.45;
+}
+
+.cotizar-ws-btn {
+    align-self: center;
+    border-radius: 999px;
+    padding: 0.75rem 1.65rem;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cotizar-ws-btn:hover {
+    background-color: var(--color-accent-hover);
+}
+
+@media (min-width: 960px) {
+    .cotizar-tiempos-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 1.5rem 2rem;
+    }
+
+    .cotizar-tiempos-info {
+        flex: 1;
+    }
+
+    .cotizar-ws-btn {
+        align-self: center;
+        flex-shrink: 0;
+    }
+}

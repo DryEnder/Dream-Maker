@@ -1,0 +1,208 @@
+.navbar-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding-top: 0.85rem;
+    padding-bottom: 0.35rem;
+    pointer-events: none;
+}
+
+.navbar-wrapper .container {
+    pointer-events: auto;
+}
+
+.navbar-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 999px;
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    z-index: 102;
+}
+
+.nav-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-chip:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.nav-logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.02rem;
+    padding: 0.5rem 1.35rem;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+    gap: 0.3rem;
+    flex-shrink: 0;
+}
+
+.nav-logo-accent {
+    color: var(--color-secondary);
+}
+
+.navbar-toggle {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fondo oscuro al abrir el menú lateral en celular */
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(30, 41, 59, 0.45);
+    z-index: 101;
+    pointer-events: auto;
+}
+
+/* Panel lateral deslizable a la derecha en celular */
+.navbar-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(82vw, 320px);
+    background-color: var(--color-surface-alt);
+    border-left: 1px solid var(--color-border);
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    z-index: 103;
+    pointer-events: auto;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    box-shadow: -8px 0 24px rgba(30, 41, 59, 0.16);
+}
+
+.navbar-drawer.activo {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.drawer-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.drawer-links .nav-chip {
+    width: 100%;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+}
+
+.drawer-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+}
+
+.social-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border: 2px solid var(--color-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Escritorio / PC: cápsulas repartidas a la derecha de la barra */
+@media (min-width: 960px) {
+
+    .navbar-toggle,
+    .drawer-backdrop,
+    .drawer-header,
+    .drawer-social {
+        display: none;
+    }
+
+    .navbar-drawer {
+        position: static;
+        width: auto;
+        height: auto;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        transform: none;
+        transition: none;
+        flex: 1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .drawer-links {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        flex: 1;
+        gap: 0.6rem;
+    }
+
+    .drawer-links .nav-chip {
+        width: auto;
+        flex: 1 1 auto;
+        padding: 0.5rem 0.95rem;
+        font-size: 0.88rem;
+    }
+}

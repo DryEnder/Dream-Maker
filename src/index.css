@@ -1,0 +1,199 @@
+/* =========================================
+   1. VARIABLES DE MARCA (DREAM MAKER)
+   ========================================= */
+:root {
+  /* Paleta Dream Maker (60-30-10 + superficie y texto) */
+  --color-bg: #FAF9F2;
+  /* Fondo Principal (60%) - Blanco Marfil / Crema Suave */
+  --color-surface: #FFFFFF;
+  /* Superficie limpia para tarjetas/controles */
+  --color-surface-alt: #F9E5DA;
+  /* Fondo Secundario / Tarjetas - Durazno Nube / Rosa Pálido */
+
+  --color-primary: #0D4785;
+  /* Color Primario (30%) - Azul Cobalto Dream Maker */
+  --color-primary-hover: #093563;
+
+  --color-secondary: #89C2CC;
+  /* Color Secundario / Acento Suave - Azul Serenidad / Turquesa Pastel */
+  --color-accent: #C88D55;
+  /* Acento Artesanal (10%) - Madera Miel / Dorado Cálido */
+  --color-accent-hover: #AE7641;
+
+  --color-text: #1E293B;
+  /* Texto Oscuro - Azul Pizarra Profundo */
+  --color-text-muted: #475569;
+  /* Texto secundario legible sobre fondos claros */
+  --color-border: #E2D5C8;
+  /* Borde sutil armonizado con marfil y madera */
+
+  /* Tipografías */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Espaciados y radios */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 4px 14px rgba(30, 41, 59, 0.08);
+  --container-max: 1200px;
+}
+
+/* =========================================
+   2. RESET Y BASE GLOBAL
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+/* =========================================
+   3. CONTENEDORES Y SECCIONES RESPONSIVAS
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1rem;
+  /* 16px margen lateral en celular */
+}
+
+.section {
+  padding: 3rem 0;
+  scroll-margin-top: 84px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   4. REJILLAS (2 COL CELULAR -> 3/4 COL PC)
+   ========================================= */
+.grid-catalogo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  /* 2 columnas en móvil como tus bocetos */
+  gap: 0.875rem;
+}
+
+/* =========================================
+   5. BOTONES REUTILIZABLES
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary);
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* =========================================
+   6. ADAPTACIÓN PARA TABLET Y PC
+   ========================================= */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .section-header h2 {
+    font-size: 2.25rem;
+  }
+
+  .grid-catalogo {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-catalogo {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
