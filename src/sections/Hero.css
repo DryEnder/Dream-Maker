@@ -64,16 +64,24 @@
 .hero-image-placeholder {
     width: 100%;
     min-height: 240px;
-    background-color: var(--color-surface);
-    border: 2px dashed var(--color-secondary);
-    border-radius: var(--radius-lg);
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-primary);
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
+    overflow: visible;
+}
+
+.hero-logo {
+    width: 100%;
+    max-width: 440px;
+    max-height: 300px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.14));
 }
 
 @media (min-width: 900px) {
@@ -92,5 +100,6 @@
 
     .hero-image-placeholder {
         min-height: 340px;
+        padding: 0.75rem;
     }
 }

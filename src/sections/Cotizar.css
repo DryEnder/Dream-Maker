@@ -79,12 +79,23 @@
 }
 
 .cotizar-req-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    background-color: var(--color-accent);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-secondary);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    margin-top: 0.15rem;
+    margin-top: 0.1rem;
+}
+
+.cotizar-req-icon svg {
+    width: 18px;
+    height: 18px;
+    display: block;
 }
 
 .cotizar-req-badge {

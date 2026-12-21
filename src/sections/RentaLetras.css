@@ -30,18 +30,20 @@
     color: #ffffff;
 }
 
-/* Carrusel horizontal en 2 columnas */
+/* Contenedor de tarjetas */
 .letras-carousel-wrapper {
     position: relative;
     display: flex;
     align-items: center;
+    width: 100%;
 }
 
+/* Celular: 2 columnas x 2 filas (4 tarjetas) */
 .letras-track {
     display: grid;
     grid-auto-flow: column;
     grid-template-rows: repeat(2, auto);
-    grid-auto-columns: calc(50% - 0.45rem);
+    grid-auto-columns: 100%;
     gap: 0.875rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -55,14 +57,14 @@
     display: none;
 }
 
-/* Flechas izquierda y derecha */
+/* Flechas azules izquierda y derecha */
 .letras-arrow {
     position: absolute;
-    top: 50%;
+    top: 38%;
     transform: translateY(-50%);
     z-index: 10;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background-color: var(--color-primary);
     color: #ffffff;
@@ -73,7 +75,7 @@
     align-items: center;
     justify-content: center;
     box-shadow: var(--shadow-card);
-    transition: background-color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
 }
 
 .letras-arrow:hover {
@@ -82,43 +84,47 @@
 }
 
 .letras-arrow.prev {
-    left: -0.5rem;
+    left: 0.35rem;
 }
 
 .letras-arrow.next {
-    right: -0.5rem;
+    right: 0.35rem;
 }
 
 /* Tarjetas */
 .letras-card {
     scroll-snap-align: start;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    background-color: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: var(--radius-md, 14px);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-card);
+    min-width: 0;
+    box-shadow: var(--shadow-card, 0 6px 18px rgba(15, 23, 42, 0.08));
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .letras-card:hover {
     transform: translateY(-3px);
-    border-color: var(--color-secondary);
+    border-color: var(--color-secondary, #89c2cc);
 }
 
 .letras-card-media {
+    position: relative;
+    width: 100%;
     aspect-ratio: 4 / 3;
-    background-color: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-primary);
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 0.75rem;
-    text-align: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: var(--color-surface-alt);
+}
+
+.letras-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
 }
 
 .letras-card-body {
@@ -239,11 +245,11 @@
     border: 1px solid var(--color-accent);
 }
 
+/* Tablet: 2 columnas */
 @media (min-width: 768px) {
     .letras-track {
-        grid-template-rows: repeat(2, auto);
-        grid-auto-columns: calc(50% - 0.75rem);
-        gap: 1.5rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
     }
 
     .letras-arrow.prev {
@@ -253,24 +259,13 @@
     .letras-arrow.next {
         right: -1rem;
     }
+}
 
-    .letras-card-body {
-        padding: 1.15rem;
-    }
-
-    .letras-card-body h3 {
-        font-size: 1.1rem;
-    }
-
-    .letras-disponibilidad {
-        padding: 1.5rem 2rem;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .letras-consulta-msg {
-        width: 100%;
+/* Escritorio: 3 columnas x 2 filas (6 tarjetas exactas) */
+@media (min-width: 1024px) {
+    .letras-track {
+        grid-template-rows: repeat(2, auto);
+        grid-auto-columns: calc((100% - 3rem) / 3);
+        gap: 1.5rem;
     }
 }

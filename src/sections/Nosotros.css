@@ -46,16 +46,19 @@
 }
 
 .nosotros-intro-media {
-    min-height: 170px;
-    background-color: var(--color-bg);
-    border: 2px dashed var(--color-secondary);
+    min-height: 200px;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-primary);
-    font-weight: 600;
-    font-size: 0.9rem;
+    overflow: hidden;
+    background-color: var(--color-bg);
+}
+
+.nosotros-intro-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 /* Taller y Maquinaria + Calidad y Materiales */
@@ -84,12 +87,23 @@
 }
 
 .nosotros-pilar-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    background-color: var(--color-accent);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-secondary);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    margin-top: 0.2rem;
+    margin-top: 0.1rem;
+}
+
+.nosotros-pilar-icon svg {
+    width: 19px;
+    height: 19px;
+    display: block;
 }
 
 .nosotros-pilar-card h3 {
@@ -202,21 +216,22 @@
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .nosotros-caso-media {
-    min-height: 210px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
     background-color: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-primary);
-    font-family: var(--font-heading);
-    font-size: 1.05rem;
-    font-weight: 700;
-    padding: 1rem;
-    text-align: center;
+}
+
+.nosotros-caso-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .nosotros-caso-banner {

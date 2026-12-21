@@ -1,3 +1,4 @@
+import logoTaller from '../assets/taller/logo.webp';
 import './Hero.css';
 
 export function Hero() {
@@ -24,7 +25,11 @@ export function Hero() {
 
                 <div className="hero-media">
                     <div className="hero-image-placeholder">
-                        <span>Imagen</span>
+                        <img
+                            src={logoTaller}
+                            alt="Letrero de madera Dream Maker con tipografía azul"
+                            className="hero-logo"
+                        />
                     </div>
                 </div>
             </div>

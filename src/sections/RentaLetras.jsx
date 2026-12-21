@@ -6,23 +6,40 @@ export function RentaLetras() {
     const [modo, setModo] = useState('renta');
     const [fechaEvento, setFechaEvento] = useState('');
     const [estadoConsulta, setEstadoConsulta] = useState(null);
-    const carruselRef = useRef(null);
+    const trackRef = useRef(null);
 
-    const itemsActuales = opcionesLetras[modo];
+    const itemsActuales = opcionesLetras[modo] ?? [];
 
     const cambiarModo = (nuevoModo) => {
         setModo(nuevoModo);
         setEstadoConsulta(null);
-        if (carruselRef.current) {
-            carruselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+        if (trackRef.current) {
+            trackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
         }
     };
 
     const moverCarrusel = (direccion) => {
-        if (!carruselRef.current) return;
-        const anchoVisible = carruselRef.current.clientWidth;
-        carruselRef.current.scrollBy({
-            left: direccion * (anchoVisible * 0.8),
+        const track = trackRef.current;
+        if (!track) return;
+
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 0) return;
+
+        // Mismo paso y suavizado que en Catálogo, con ciclo en extremos
+        const paso = track.clientWidth;
+
+        if (direccion > 0 && track.scrollLeft >= maxScroll - 8) {
+            track.scrollTo({ left: 0, behavior: 'smooth' });
+            return;
+        }
+
+        if (direccion < 0 && track.scrollLeft <= 8) {
+            track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+            return;
+        }
+
+        track.scrollBy({
+            left: direccion * paso,
             behavior: 'smooth',
         });
     };
@@ -73,7 +90,7 @@ export function RentaLetras() {
                     </button>
                 </div>
 
-                {/* Carrusel de 2 columnas con flechas izquierda / derecha */}
+                {/* Carrusel con la misma animación de scroll que Catálogo */}
                 <div className="letras-carousel-wrapper">
                     <button
                         type="button"
@@ -84,11 +101,14 @@ export function RentaLetras() {
                         ‹
                     </button>
 
-                    <div className="letras-track" ref={carruselRef}>
+                    <div className="letras-track" ref={trackRef}>
                         {itemsActuales.map((item) => (
                             <article key={item.id} className="letras-card">
                                 <div className="letras-card-media">
-                                    <span>Foto {modo === 'renta' ? 'de evento' : 'en 3D'}</span>
+                                    <img
+                                        src={item.imagen}
+                                        alt={item.alt || item.titulo}
+                                    />
                                 </div>
 
                                 <div className="letras-card-body">
