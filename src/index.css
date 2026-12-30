@@ -1,5 +1,5 @@
 /* =========================================
-   1. VARIABLES DE MARCA (DREAM MAKER)
+1. VARIABLES DE MARCA (DREAM MAKER)
    ========================================= */
 :root {
   /* Paleta Dream Maker (60-30-10 + superficie y texto) */
@@ -28,8 +28,16 @@
   /* Borde sutil armonizado con marfil y madera */
 
   /* Tipografías */
-  --font-heading: 'Outfit', sans-serif;
+  --font-logo: 'Pacifico', cursive;
+  /* <-- NUEVO */
+  --font-heading: 'Lobster Two', cursive;
+  /* <-- CAMBIO */
+  --font-desc: 'Dancing Script', cursive;
+  /* <-- NUEVO */
+  --font-ui: 'Nunito', sans-serif;
+  /* <-- NUEVO para menú, footer y botones */
   --font-body: 'Inter', sans-serif;
+  /* UI, botones, etiquetas */
 
   /* Espaciados y radios */
   --radius-sm: 8px;
@@ -40,7 +48,7 @@
 }
 
 /* =========================================
-   2. RESET Y BASE GLOBAL
+2. RESET Y BASE GLOBAL
    ========================================= */
 *,
 *::before,
@@ -73,7 +81,7 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font-family: var(--font-ui);
   cursor: pointer;
   border: none;
   background: none;
@@ -84,12 +92,32 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading);
+  font-weight: 700;
+  /* <-- NUEVO */
   color: var(--color-primary);
-  line-height: 1.2;
+  line-height: 1.15;
+}
+
+/* Clases utilitarias para logo y descripciones */
+.navbar-logo {
+  /* <-- NUEVO */
+  font-family: var(--font-logo);
+  color: var(--color-primary);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  padding-right: 4px;
+}
+
+.desc-script {
+  /* <-- NUEVO */
+  font-family: var(--font-desc);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.35;
 }
 
 /* =========================================
-   3. CONTENEDORES Y SECCIONES RESPONSIVAS
+3. CONTENEDORES Y SECCIONES RESPONSIVAS
    ========================================= */
 .container {
   width: 100%;
@@ -110,19 +138,27 @@ h4 {
 }
 
 .section-header h2 {
-  font-size: 1.75rem;
+  font-size: 2rem;
+  /* <-- CAMBIO (Lobster Two se ve un poco más compacta) */
   margin-bottom: 0.5rem;
 }
 
 .section-header p {
+  font-family: var(--font-desc);
+  /* <-- CAMBIO */
+  font-weight: 600;
+  /* <-- NUEVO */
   color: var(--color-text-muted);
   max-width: 600px;
   margin: 0 auto;
-  font-size: 0.95rem;
+  font-size: 1.25rem;
+  /* <-- CAMBIO (subido para que Dancing Script sea legible) */
+  line-height: 1.35;
+  /* <-- NUEVO */
 }
 
 /* =========================================
-   4. REJILLAS (2 COL CELULAR -> 3/4 COL PC)
+4. REJILLAS (2 COL CELULAR -> 3/4 COL PC)
    ========================================= */
 .grid-catalogo {
   display: grid;
@@ -132,7 +168,7 @@ h4 {
 }
 
 /* =========================================
-   5. BOTONES REUTILIZABLES
+5. BOTONES REUTILIZABLES
    ========================================= */
 .btn {
   display: inline-flex;
@@ -141,7 +177,8 @@ h4 {
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-sm);
-  font-weight: 600;
+  font-family: var(--font-ui);
+  font-weight: 700;
   font-size: 0.95rem;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
@@ -171,7 +208,7 @@ h4 {
 }
 
 /* =========================================
-   6. ADAPTACIÓN PARA TABLET Y PC
+6. ADAPTACIÓN PARA TABLET Y PC
    ========================================= */
 @media (min-width: 768px) {
   .container {
@@ -182,8 +219,19 @@ h4 {
     padding: 4.5rem 0;
   }
 
+  .navbar-logo {
+    /* <-- NUEVO */
+    font-size: 1.75rem;
+  }
+
   .section-header h2 {
-    font-size: 2.25rem;
+    font-size: 2.5rem;
+    /* <-- CAMBIO */
+  }
+
+  .section-header p {
+    /* <-- NUEVO */
+    font-size: 1.35rem;
   }
 
   .grid-catalogo {

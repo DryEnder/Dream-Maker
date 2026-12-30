@@ -14,13 +14,19 @@
 }
 
 .footer-content strong {
-    font-family: var(--font-heading);
-    font-size: 1.05rem;
+    font-family: var(--font-logo);
+    /* Pacifico igual al Navbar (o deja var(--font-heading) si prefieres Lobster Two) */
+    font-weight: 400;
+    font-size: 1.2rem;
     color: var(--color-primary);
 }
 
 .footer-content p {
-    font-size: 0.85rem;
+    font-family: var(--font-desc);
+    /* Dancing Script */
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.25;
     color: var(--color-text-muted);
 }
 
@@ -29,8 +35,10 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.65rem 1.2rem;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-family: var(--font-ui);
+    /* Nunito */
+    font-size: 0.9rem;
+    font-weight: 700;
     color: var(--color-primary);
 }
 

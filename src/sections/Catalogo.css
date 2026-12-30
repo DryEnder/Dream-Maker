@@ -1,13 +1,14 @@
 .section-tag {
     display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-family: var(--font-logo);
+    font-weight: 400;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
     color: var(--color-primary);
     background-color: var(--color-surface-alt);
     border: 1px solid var(--color-border);
-    padding: 0.25rem 0.75rem;
+    padding: 0.28rem 0.95rem 0.28rem 0.85rem;
     border-radius: 999px;
     margin-bottom: 0.65rem;
 }
@@ -221,7 +222,10 @@
 }
 
 .catalogo-card-body p {
-    font-size: 0.84rem;
+    font-family: var(--font-desc);
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.25;
     color: var(--color-text-muted);
     flex: 1;
 }
@@ -308,6 +312,14 @@
     .catalogo-banner-btn {
         width: auto;
         flex-shrink: 0;
+    }
+
+    .section-tag {
+        font-size: 1.05rem;
+    }
+
+    .catalogo-card-body p {
+        font-size: 1.25rem;
     }
 }
 

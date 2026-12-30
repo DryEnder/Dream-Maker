@@ -31,11 +31,14 @@
 }
 
 /* Contenedor de tarjetas */
+/* En celular y PC: flechas centradas respecto al alto de las fotos */
 .letras-carousel-wrapper {
     position: relative;
     display: flex;
     align-items: center;
     width: 100%;
+    padding-inline: 1.25rem;
+    /* Aire para que no pisen las tarjetas en móvil */
 }
 
 /* Celular: 2 columnas x 2 filas (4 tarjetas) */
@@ -60,7 +63,8 @@
 /* Flechas azules izquierda y derecha */
 .letras-arrow {
     position: absolute;
-    top: 38%;
+    top: 30%;
+    /* Queda sobre la imagen, lejos de h3 y p */
     transform: translateY(-50%);
     z-index: 10;
     width: 38px;
@@ -84,11 +88,11 @@
 }
 
 .letras-arrow.prev {
-    left: 0.35rem;
+    left: 0;
 }
 
 .letras-arrow.next {
-    right: 0.35rem;
+    right: 0;
 }
 
 /* Tarjetas */
@@ -151,7 +155,10 @@
 }
 
 .letras-card-body p {
-    font-size: 0.84rem;
+    font-family: var(--font-desc);
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.25;
     color: var(--color-text-muted);
     flex: 1;
 }
@@ -252,12 +259,27 @@
         gap: 1.25rem;
     }
 
+    .letras-carousel-wrapper {
+        overflow: visible;
+    }
+
+    .letras-arrow {
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+    }
+
     .letras-arrow.prev {
-        left: -1rem;
+        left: -19px;
     }
 
     .letras-arrow.next {
-        right: -1rem;
+        right: -19px;
+    }
+
+    .letras-card-body p {
+        font-size: 1.3rem;
     }
 }
 
