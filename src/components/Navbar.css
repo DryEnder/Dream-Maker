@@ -67,17 +67,38 @@
 }
 
 .navbar-toggle {
-    font-size: 1.2rem;
-    color: var(--color-primary);
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: rgba(30, 41, 59, 0.58);
+    width: auto;
+    height: auto;
+    min-width: 52px;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
 }
+
+.hamburger-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hamburger-icon span {
+    display: block;
+    width: 44px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: currentColor;
+}
+
 
 /* Fondo oscuro al abrir el menú lateral en celular */
 .drawer-backdrop {
@@ -119,54 +140,110 @@
     justify-content: space-between;
 }
 
+/* Logo más grande solo dentro del menú desplegable */
+.drawer-header .nav-logo {
+    font-size: 1.3rem;
+    padding: 0.6rem 1.7rem;
+}
+
 .drawer-close {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background-color: var(--color-surface);
-    color: var(--color-primary);
-    border: 1px solid var(--color-border);
-    font-size: 1.05rem;
-    font-weight: 700;
+    width: auto;
+    height: auto;
+    padding: 0.35rem;
+    border: none;
+    background: transparent;
+    color: rgba(30, 41, 59, 0.58);
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.drawer-close:hover {
+    color: var(--color-primary);
+    transform: rotate(90deg);
+}
+
+.close-icon {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+.close-icon span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: currentColor;
+}
+
+.close-icon span:first-child {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.close-icon span:last-child {
+    transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 .drawer-links {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    justify-content: space-evenly;
+    /* reparte el alto disponible entre los 5 botones */
+    gap: 1.05rem;
     flex: 1;
-    justify-content: center;
+    padding: 0.75rem 0;
 }
 
 .drawer-links .nav-chip {
     width: 100%;
-    padding: 0.75rem 1.25rem;
-    font-size: 0.95rem;
+    min-height: 56px;
+    padding: 0.9rem 1.35rem;
+    font-size: 1.04rem;
 }
 
 .drawer-social {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    padding-top: 0.5rem;
+    gap: 1.35rem;
+    /* más separación entre círculos */
+    padding-top: 0.75rem;
+    padding-bottom: 0.85rem;
+    /* aire respecto al borde inferior */
 }
 
 .social-circle {
-    width: 44px;
-    height: 44px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     background-color: var(--color-primary);
     color: #ffffff;
     border: 2px solid var(--color-secondary);
-    font-size: 0.78rem;
-    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.social-circle:hover {
+    transform: translateY(-2px);
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+}
+
+.social-circle svg,
+.social-circle img {
+    width: 28px;
+    height: 28px;
+    display: block;
 }
 
 /* Escritorio / PC: cápsulas repartidas a la derecha de la barra */

@@ -4,15 +4,12 @@ import './RentaLetras.css';
 
 export function RentaLetras() {
     const [modo, setModo] = useState('renta');
-    const [fechaEvento, setFechaEvento] = useState('');
-    const [estadoConsulta, setEstadoConsulta] = useState(null);
     const trackRef = useRef(null);
 
     const itemsActuales = opcionesLetras[modo] ?? [];
 
     const cambiarModo = (nuevoModo) => {
         setModo(nuevoModo);
-        setEstadoConsulta(null);
         if (trackRef.current) {
             trackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
         }
@@ -41,22 +38,6 @@ export function RentaLetras() {
         track.scrollBy({
             left: direccion * paso,
             behavior: 'smooth',
-        });
-    };
-
-    const manejarConsultaFecha = (e) => {
-        e.preventDefault();
-        if (!fechaEvento) {
-            setEstadoConsulta({
-                tipo: 'aviso',
-                texto: 'Selecciona una fecha primero para verificar disponibilidad.',
-            });
-            return;
-        }
-
-        setEstadoConsulta({
-            tipo: 'ok',
-            texto: `Fecha seleccionada: ${fechaEvento}. Puedes confirmar disponibilidad y traslado directo en Cotizar / Contacto.`,
         });
     };
 
@@ -132,41 +113,6 @@ export function RentaLetras() {
                     >
                         ›
                     </button>
-                </div>
-
-                {/* Barra de disponibilidad y fecha */}
-                <div className="letras-disponibilidad">
-                    <div className="letras-disp-info">
-                        <h3>Disponibilidad y fecha del evento</h3>
-                        <p>
-                            Revisa si la fecha de tu evento está libre para apartar letras o paquetes de renta.
-                        </p>
-                    </div>
-
-                    <form className="letras-disp-form" onSubmit={manejarConsultaFecha}>
-                        <label htmlFor="fecha-evento" className="letras-fecha-label">
-                            Fecha:
-                        </label>
-                        <input
-                            id="fecha-evento"
-                            type="date"
-                            className="letras-fecha-input"
-                            value={fechaEvento}
-                            onChange={(e) => {
-                                setFechaEvento(e.target.value);
-                                setEstadoConsulta(null);
-                            }}
-                        />
-                        <button type="submit" className="btn btn-primary letras-disp-btn">
-                            Ver disponibilidad
-                        </button>
-                    </form>
-
-                    {estadoConsulta && (
-                        <p className={`letras-consulta-msg ${estadoConsulta.tipo}`}>
-                            {estadoConsulta.texto}
-                        </p>
-                    )}
                 </div>
             </div>
         </section>

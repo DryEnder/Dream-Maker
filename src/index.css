@@ -32,12 +32,12 @@
   /* <-- NUEVO */
   --font-heading: 'Lobster Two', cursive;
   /* <-- CAMBIO */
-  --font-desc: 'Dancing Script', cursive;
-  /* <-- NUEVO */
   --font-ui: 'Nunito', sans-serif;
   /* <-- NUEVO para menú, footer y botones */
   --font-body: 'Inter', sans-serif;
   /* UI, botones, etiquetas */
+  --font-desc: 'Edu QLD Hand', cursive;
+  /* <-- CAMBIO */
 
   /* Espaciados y radios */
   --radius-sm: 8px;
@@ -109,11 +109,10 @@ h4 {
 }
 
 .desc-script {
-  /* <-- NUEVO */
   font-family: var(--font-desc);
-  font-weight: 600;
-  font-size: 1.25rem;
-  line-height: 1.35;
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.45;
 }
 
 /* =========================================

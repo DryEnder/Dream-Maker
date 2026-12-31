@@ -25,16 +25,16 @@
 }
 
 .contacto-ws-texto h3 {
-    font-size: 1.25rem;
+    font-size: 1.42rem;
     margin: 0.4rem 0 0.3rem;
 }
 
 /* Descripción de WhatsApp / Chat directo */
 .contacto-ws-texto p {
     font-family: var(--font-desc);
-    font-weight: 600;
-    font-size: 1.25rem;
-    line-height: 1.3;
+    font-weight: 500;
+    font-size: 0.96rem;
+    line-height: 1.35;
     color: var(--color-text-muted);
     max-width: 680px;
 }
@@ -72,7 +72,7 @@
 }
 
 .contacto-info-card h3 {
-    font-size: 1.1rem;
+    font-size: 1.22rem;
 }
 
 .contacto-lista {
@@ -105,16 +105,16 @@
 }
 
 .contacto-faq-header h3 {
-    font-size: 1.2rem;
+    font-size: 1.38rem;
     margin-bottom: 0.25rem;
 }
 
 /* Subtítulo de Preguntas Frecuentes */
 .contacto-faq-header p {
     font-family: var(--font-desc);
-    font-weight: 600;
-    font-size: 1.22rem;
-    line-height: 1.25;
+    font-weight: 500;
+    font-size: 0.94rem;
+    line-height: 1.35;
     color: var(--color-text-muted);
 }
 
@@ -173,10 +173,10 @@
 /* Respuestas desplegables del FAQ */
 .faq-respuesta p {
     font-family: var(--font-desc);
-    font-weight: 600;
-    font-size: 1.24rem;
+    font-weight: 500;
+    font-size: 0.95rem;
     color: var(--color-text);
-    line-height: 1.32;
+    line-height: 1.38;
 }
 
 @media (min-width: 768px) {
@@ -197,11 +197,11 @@
     }
 
     .contacto-ws-texto p {
-        font-size: 1.35rem;
+        font-size: 1.04rem;
     }
 
     .contacto-faq-header p,
     .faq-respuesta p {
-        font-size: 1.32rem;
+        font-size: 1.02rem;
     }
 }

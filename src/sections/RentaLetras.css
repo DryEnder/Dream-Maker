@@ -150,15 +150,15 @@
 }
 
 .letras-card-body h3 {
-    font-size: 1rem;
-    line-height: 1.25;
+    font-size: 1.15rem;
+    line-height: 1.2;
 }
 
 .letras-card-body p {
     font-family: var(--font-desc);
-    font-weight: 600;
-    font-size: 1.2rem;
-    line-height: 1.25;
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.3;
     color: var(--color-text-muted);
     flex: 1;
 }
@@ -175,81 +175,6 @@
 
 .letras-card-btn:hover {
     background-color: var(--color-accent-hover);
-}
-
-/* Bloque de disponibilidad por fecha */
-.letras-disponibilidad {
-    margin-top: 1.5rem;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 1.25rem;
-    box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.letras-disp-info h3 {
-    font-size: 1.15rem;
-    margin-bottom: 0.25rem;
-}
-
-.letras-disp-info p {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-}
-
-.letras-disp-form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem;
-}
-
-.letras-fecha-label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-primary);
-}
-
-.letras-fecha-input {
-    padding: 0.6rem 0.85rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: inherit;
-    font-size: 0.9rem;
-}
-
-.letras-disp-btn {
-    border-radius: 999px;
-    background-color: var(--color-primary);
-    color: #ffffff;
-}
-
-.letras-disp-btn:hover {
-    background-color: var(--color-primary-hover);
-}
-
-.letras-consulta-msg {
-    font-size: 0.88rem;
-    font-weight: 500;
-    padding: 0.65rem 0.9rem;
-    border-radius: var(--radius-sm);
-}
-
-.letras-consulta-msg.ok {
-    background-color: rgba(137, 194, 204, 0.25);
-    color: var(--color-primary);
-    border: 1px solid var(--color-secondary);
-}
-
-.letras-consulta-msg.aviso {
-    background-color: rgba(200, 141, 85, 0.2);
-    color: var(--color-text);
-    border: 1px solid var(--color-accent);
 }
 
 /* Tablet: 2 columnas */
@@ -274,12 +199,16 @@
         left: -19px;
     }
 
+    .letras-card-body h3 {
+        font-size: 1.28rem;
+    }
+
     .letras-arrow.next {
         right: -19px;
     }
 
     .letras-card-body p {
-        font-size: 1.3rem;
+        font-size: 0.98rem;
     }
 }
 
